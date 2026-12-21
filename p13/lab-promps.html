@@ -6,20 +6,20 @@
   <title>Práctica 13 · El laboratorio de prompts</title>
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #fff3f8;
       --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --border: #e2e8f0;
+      --surface-alt: #ffe4ef;
+      --text: #3b0d24;
+      --muted: #7c3a59;
+      --primary: #db2777;
+      --primary-soft: #fce7f3;
+      --border: #f9a8d4;
       --ok: #15803d;
       --ok-soft: #f0fdf4;
-      --warn: #b45309;
-      --warn-soft: #fffbeb;
+      --warn: #be185d;
+      --warn-soft: #fdf2f8;
       --radius: 14px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(190, 24, 93, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -27,13 +27,13 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(180deg, var(--bg) 0%, #ffd6e7 100%);
       color: var(--text);
       line-height: 1.6;
     }
 
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #831843 0%, #db2777 100%);
       color: #fff;
       padding: 3rem 1.25rem 2.5rem;
     }
@@ -46,8 +46,8 @@
 
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -62,7 +62,7 @@
 
     header p {
       margin: 0;
-      color: #dbeafe;
+      color: #fce7f3;
       max-width: 720px;
     }
 
@@ -70,7 +70,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 243, 248, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -123,6 +123,7 @@
     h3 {
       margin: 1.25rem 0 0.5rem;
       font-size: 1.05rem;
+      color: #9d174d;
     }
 
     .grid-2 {
@@ -152,10 +153,11 @@
 
     .pill {
       background: var(--primary-soft);
-      color: var(--primary);
+      color: #9d174d;
       padding: 0.2rem 0.6rem;
       border-radius: 999px;
       font-weight: 600;
+      border: 1px solid #f9a8d4;
     }
 
     table {
@@ -173,11 +175,12 @@
 
     th {
       background: var(--surface-alt);
+      color: #831843;
       font-weight: 700;
     }
 
     .num { text-align: center; font-variant-numeric: tabular-nums; }
-    .highlight-row { background: var(--ok-soft); font-weight: 600; }
+    .highlight-row { background: #fce7f3; font-weight: 600; }
 
     .callout {
       border-radius: 10px;
@@ -194,8 +197,8 @@
 
     .callout.warn {
       background: var(--warn-soft);
-      border-color: #fde68a;
-      color: #78350f;
+      border-color: #f472b6;
+      color: #831843;
     }
 
     .checklist {
@@ -219,6 +222,13 @@
       text-decoration: none;
     }
     a.btn-link:hover { text-decoration: underline; }
+
+    code {
+      background: var(--surface-alt);
+      color: #9d174d;
+      padding: 0.12rem 0.35rem;
+      border-radius: 6px;
+    }
 
     footer {
       text-align: center;
@@ -248,182 +258,4 @@
       <a href="#resumen">Resumen</a>
       <a href="#prompts">Los 4 prompts</a>
       <a href="#respuestas">Respuestas</a>
-      <a href="#rubrica">Rúbrica</a>
-      <a href="#verificacion">Verificación</a>
-      <a href="#conclusion">Conclusión</a>
-    </div>
-  </nav>
-
-  <main class="container">
-    <section id="resumen" class="card">
-      <h2>Datos de la práctica</h2>
-      <div class="grid-2">
-        <div>
-          <p><strong>Escenario:</strong> Preparar un examen de Historia de 2.º de Bachillerato sobre la Segunda República Española (1931–1936).</p>
-          <p><strong>Asistentes en la nube:</strong> ChatGPT (principal) y Google Gemini (segundo asistente).</p>
-        </div>
-        <div>
-          <p><strong>Formato de entrega:</strong> Web publicada en GitHub Pages + ZIP con <code>portada.pdf</code> únicamente.</p>
-          <p><strong>Estado:</strong> Completado y revisado (enlaces normalizados y verificaciones añadidas).</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="prompts" class="card">
-      <h2>1. Los cuatro prompts</h2>
-
-      <h3>1.1 Prompt débil (una sola línea)</h3>
-      <div class="meta-row"><span class="pill">ChatGPT</span></div>
-      <div class="prompt-box">Ayudame a preparar un examen de Historia de 2º de Bachillerato sobre la segunda republica</div>
-      <p><strong>Resultado obtenido:</strong> ChatGPT devolvió un cuestionario general para preparar el examen y una lista de 6 puntos con consejos de memorización.</p>
-
-      <h3>1.2 Prompt estructurado (R-T-F con restricciones)</h3>
-      <div class="meta-row"><span class="pill">ChatGPT</span><span class="pill">10 preguntas</span><span class="pill">90 minutos · 3 partes</span></div>
-      <div class="prompt-box">Rol: Actúa como un profesor de Historia de España de 2.º de Bachillerato.
-Tarea: Crea un examen sobre la Segunda República Española (1931-1936) que incluya preguntas sobre su proclamación, la Constitución de 1931, las principales reformas, el bienio reformista, el bienio conservador y el Frente Popular.
-Formato: Elabora un examen con 10 preguntas variadas, incluyendo preguntas cortas y preguntas de desarrollo.
-Restricciones: el examen debe durar 90 minutos y tener exactamente tres partes.</div>
-      <p><strong>Resultado obtenido:</strong> Generó un examen completo cumpliendo estrictamente todas las restricciones:</p>
-      <ul>
-        <li><strong>Estructura:</strong> 10 preguntas en total divididas exactamente en 3 partes (Preguntas cortas, Análisis histórico y Desarrollo).</li>
-        <li><strong>Temario cubierto:</strong> Proclamación, Constitución de 1931, reformas principales, bienio reformista, bienio conservador (incluida la Revolución de Octubre de 1934) y Frente Popular.</li>
-        <li><strong>Formato y evaluación:</strong> Duración de 90 minutos y calificación sobre 10 puntos, con tabla de distribución de tiempos/notas y criterios de corrección detallados.</li>
-      </ul>
-
-      <h3>1.3 Petición de meta-prompt y respuestas dadas</h3>
-      <div class="meta-row"><span class="pill">ChatGPT</span></div>
-      <div class="prompt-box">Mis respuestas: Estas son mis preferencias para crear el prompt definitivo del examen de la Segunda República Española:
-- Nivel: 2.º de Bachillerato
-- Temario: Toda la Segunda República (1931-1936)
-- Dificultad: Alto (exigente, tipo Selectividad/EBAU)
-- Número de preguntas: 20
-- Formatos: Desarrollo, Tipo test, Comentario de texto, Cronología y fechas
-- Enfoque: Equilibrado: todos los acontecimientos y etapas
-- Corrección: Corrección detallada, nota y explicación de errores
-- Modalidad: Una pregunta cada vez, sin mostrar las respuestas
-
-Ahora redacta un único prompt definitivo, completo y optimizado, para que yo lo ejecute.</div>
-
-      <h3>1.4 Prompt generado por el meta-prompt (ejecutado en ChatGPT y Gemini)</h3>
-      <div class="meta-row"><span class="pill">Especificación estricta</span><span class="pill">Bloques A–D</span></div>
-      <div class="prompt-box">Una especificación muy larga y estricta (bloques A-D, alternancia de formatos, criterios de corrección EBAU, evaluación final sobre 10 y orden de arrancar directamente con la pregunta 1/20 sin dar pistas ni soluciones).</div>
-    </section>
-
-    <section id="respuestas" class="card">
-      <h2>2. Respuestas evaluadas (enlaces compartidos)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Variante</th>
-            <th>Asistente</th>
-            <th>Enlace compartido</th>
-            <th>Observación clave</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Prompt débil</td>
-            <td>ChatGPT</td>
-            <td><a class="btn-link" href="https://chatgpt.com/share/6b1c2c83-21b4-83eb-95b2-cdd0ddcaef14" target="_blank" rel="noopener">Abrir conversación</a></td>
-            <td>Cuestionario genérico y lista de 6 consejos de memorización.</td>
-          </tr>
-          <tr>
-            <td>Prompt estructurado</td>
-            <td>ChatGPT</td>
-            <td><a class="btn-link" href="https://chatgpt.com/share/6b2553da-c0f8-83ed-9b0b-6436b353aed3" target="_blank" rel="noopener">Abrir conversación</a></td>
-            <td>Examen completo de 10 preguntas, 3 partes, 90 min y rúbrica sobre 10.</td>
-          </tr>
-          <tr>
-            <td>Meta-prompt</td>
-            <td>ChatGPT</td>
-            <td><a class="btn-link" href="https://chatgpt.com/share/6b25567e-2b94-83eb-aceb-2c09d3e9d46e" target="_blank" rel="noopener">Abrir conversación</a></td>
-            <td>Especificación muy extensa y estricta (bloques A–D, arranque en 1/20).</td>
-          </tr>
-          <tr>
-            <td>Meta-prompt (2.º asistente)</td>
-            <td>Google Gemini</td>
-            <td><a class="btn-link" href="https://share.gemini.google/s56nyoS3wzIZ" target="_blank" rel="noopener">Abrir conversación</a></td>
-            <td>Generó un tipo test interactivo para responder nosotros, perdiendo el rol de profesor creando un examen.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="rubrica" class="card">
-      <h2>3. Rúbrica de evaluación (1 a 5)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Respuesta</th>
-            <th class="num">Adaptada a nuestros datos</th>
-            <th class="num">Cumple las restricciones</th>
-            <th class="num">Formato pedido</th>
-            <th class="num">Cifras coherentes</th>
-            <th class="num">Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Prompt débil (ChatGPT)</td>
-            <td class="num">4</td>
-            <td class="num">1</td>
-            <td class="num">1</td>
-            <td class="num">— (no hay cifras)</td>
-            <td class="num">6</td>
-          </tr>
-          <tr class="highlight-row">
-            <td>Estructurado (ChatGPT)</td>
-            <td class="num">5</td>
-            <td class="num">5</td>
-            <td class="num">5</td>
-            <td class="num">5</td>
-            <td class="num">20</td>
-          </tr>
-          <tr>
-            <td>Meta-prompt (ChatGPT)</td>
-            <td class="num">2</td>
-            <td class="num">3</td>
-            <td class="num">4</td>
-            <td class="num">5</td>
-            <td class="num">14</td>
-          </tr>
-          <tr>
-            <td>Meta-prompt (Gemini)</td>
-            <td class="num">4</td>
-            <td class="num">2</td>
-            <td class="num">3</td>
-            <td class="num">5</td>
-            <td class="num">14</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="verificacion" class="card">
-      <h2>4. Verificación de hechos y comprobación del grupo</h2>
-      <div class="callout ok">
-        <strong>Afirmación 1 (fuente externa):</strong> La Segunda República Española se proclamó el 14 de abril de 1931 tras las elecciones municipales y la Constitución republicana fue promulgada el 9 de diciembre de 1931 (125 artículos, sufragio universal y reconocimiento del voto femenino). — Fuente: <a class="btn-link" href="https://www.congreso.es/cem/const1931" target="_blank" rel="noopener">Congreso de los Diputados · Constitución de 1931</a>
-      </div>
-      <div class="callout ok">
-        <strong>Afirmación 2 (fuente externa):</strong> El texto íntegro de la Constitución de 1931 recoge el artículo 1 (República democrática de trabajadores, Estado integral) y los derechos y garantías regulados por las Cortes Constituyentes. — Fuente: <a class="btn-link" href="https://www.congreso.es/docu/constituciones/1931/1931_cd.pdf" target="_blank" rel="noopener">Congreso de los Diputados · PDF oficial 1931</a>
-      </div>
-      <div class="callout warn">
-        <strong>Afirmación 3 (coherencia interna del prompt estructurado):</strong> El examen estructurado de ChatGPT mantiene coherencia entre sus parámetros declarados (duración total de 90 minutos, 3 partes, 10 preguntas y calificación sobre 10 puntos). En el meta-prompt, en cambio, el cambio de rol hacia un cuestionario interactivo de 20 preguntas contradice el objetivo docente de redactar un examen listo para imprimir.
-      </div>
-      <div class="callout ok">
-        <strong>Comprobación especial del grupo:</strong> Al no figurar restricciones específicas ni texto asignado en el bloque «Lo específico de cada grupo» del PDF, se ha verificado la coherencia de formato y rol entre los 4 enlaces compartidos (incluida la corrección del dominio <code>chatqpt.com</code> a <code>chatgpt.com</code>).
-      </div>
-    </section>
-
-    <section id="conclusion" class="card">
-      <h2>5. Conclusión (máximo 150 palabras)</h2>
-      <p>En nuestras pruebas, la mayor mejora provino de pasar del prompt débil (<strong>6/20</strong>) al prompt estructurado con rol, formato y restricciones concretas (<strong>20/20</strong>). El prompt inicial en ChatGPT se limitó a ofrecer un cuestionario genérico y consejos de memorización, sin cifras ni estructura de examen. En cambio, al especificar duración (90 minutos), tres partes exactas, diez preguntas y el temario de la Segunda República, el asistente cumplió todos los criterios y añadió criterios de corrección sobre 10 puntos.</p>
-      <p>Por el contrario, los meta-prompts obtuvieron una puntuación menor (<strong>14/20</strong> tanto en ChatGPT como en Gemini). Al ser especificaciones más largas y rígidas, ChatGPT perdió adaptación a nuestros datos y restricciones, mientras que Gemini convirtió la tarea en un test interactivo en lugar de redactar un examen desde el rol de profesor. Esto demuestra que un prompt claro y acotado supera a uno excesivamente complejo.</p>
-    </section>
-  </main>
-
-  <footer>
-    Práctica 13 · Historia de España (2.º de Bachillerato) · GitHub Pages
-  </footer>
-</body>
-</html>
+      <a href="#
