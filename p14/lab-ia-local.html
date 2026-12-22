@@ -19,7 +19,7 @@
       --shadow: 0 10px 28px rgba(166, 30, 99, 0.08);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -166,6 +166,27 @@
       margin-top: 0.2rem;
     }
 
+    figure.captura {
+      margin: 1rem 0 0;
+      text-align: center;
+    }
+
+    figure.captura img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -276,14 +297,18 @@
         </div>
       </div>
       <div class="notice">
-        <strong>Guardrails:</strong> Balanced 
+        <strong>Guardrails:</strong> Balanced
       </div>
+      <figure class="captura">
+        <img src="Captura de pantalla 2026-12-22 141206.png" alt="Captura de pantalla de la pestaña Hardware en LM Studio mostrando Apple M4, 16 GB de RAM y 11.84 GB de VRAM" />
+        <figcaption>Captura de Ajustes → Hardware en LM Studio.</figcaption>
+      </figure>
     </section>
 
     <section id="carga">
       <h2>2. Memoria estimada al cargar</h2>
       <div class="notice">
-        
+
       </div>
     </section>
 
