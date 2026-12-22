@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica 14 · Tu laboratorio de IA local — Grupo 1</title>
+  <style>
+    :root {
+      --bg: #fff5f8;
+      --surface: #ffffff;
+      --surface-soft: #fde8ef;
+      --border: #f5bfd2;
+      --text: #3b1726;
+      --muted: #7c495e;
+      --pink: #d63384;
+      --pink-dark: #a61e63;
+      --pink-light: #ffe3ec;
+      --accent: #f06595;
+      --shadow: 0 10px 28px rgba(166, 30, 99, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #fff0f5 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #c22574 0%, #e64980 55%, #f783ac 100%);
+      color: #ffffff;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      opacity: 0.95;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 245, 248, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      max-width: 980px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--pink-dark);
+      background: var(--pink-light);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--pink);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      color: var(--pink-dark);
+      font-size: 1.4rem;
+      border-bottom: 2px solid var(--pink-light);
+      padding-bottom: 0.45rem;
+    }
+
+    h3 {
+      margin: 1.25rem 0 0.5rem;
+      color: var(--pink);
+      font-size: 1.08rem;
+    }
+
+    .notice {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--pink);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 12px 12px 0;
+      color: var(--text);
+      margin-top: 0.75rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-top: 0.2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fff9fb;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      background: #fffbfd;
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+
+    .card .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .pill {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    blockquote {
+      margin: 0.5rem 0 0;
+      padding-left: 0.9rem;
+      border-left: 3px solid var(--accent);
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Grupo 1 · LM Studio · google/gemma-4-e2b</div>
+    <h1>Práctica 14: Tu laboratorio de IA local</h1>
+    <p>Documentación parcial extraída de las capturas disponibles (Hardware, Benchmark de 5 preguntas y Muestreo / Temperaturas). Pendiente de completar: carga con contextos 4 096 / 32 768, segundo modelo (Q8_0), documento del planetario, preset y experimento de GPU Offload.</p>
+  </header>
+
+  <nav aria-label="Secciones">
+    <ul>
+      <li><a href="#hardware">1. Hardware</a></li>
+      <li><a href="#carga">2. Carga (Pendiente)</a></li>
+      <li><a href="#benchmark">3. Benchmark</a></li>
+      <li><a href="#muestreo">4. Muestreo y temperaturas</a></li>
+      <li><a href="#pendientes">Pendientes</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="hardware">
+      <h2>1. Hardware</h2>
+      <p>Datos obtenidos de la captura de configuración de hardware en LM Studio:</p>
+      <div class="grid-2">
+        <div class="stat-card">
+          <div class="stat-label">CPU</div>
+          <div class="stat-value">Apple M4 (ARM64)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">RAM unificada</div>
+          <div class="stat-value">16.00 GB</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">VRAM asignada (Metal)</div>
+          <div class="stat-value">11.84 GB (GPU ON)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Uso actual (RAM + VRAM)</div>
+          <div class="stat-value">3.34 GB · CPU 0.10%</div>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>Guardrails:</strong> Balanced (precauciones moderadas frente a sobrecarga).
+      </div>
+    </section>
+
+    <section id="carga">
+      <h2>2. Memoria estimada al cargar</h2>
+      <div class="notice">
+        <strong>Dato no disponible en el PDF:</strong> No hay capturas de la ventana de carga con contextos de <strong>4 096</strong> y <strong>32 768</strong> tokens ni comparativa entre <code>Q4_K_M</code> y <code>Q8_0</code>.
+      </div>
+    </section>
+
+    <section id="benchmark">
+      <h2>3. Benchmark (5 preguntas · google/gemma-4-e2b)</h2>
+      <p>En las capturas consta una ejecución por pregunta (no las 3 repeticiones pedidas para calcular medias, ni el segundo modelo de la pareja):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Pregunta</th>
+            <th>Velocidad</th>
+            <th>Tokens</th>
+            <th>Tiempo al 1.er token</th>
+            <th>Resumen de la respuesta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Fotosíntesis</td>
+            <td>52.28 tok/sec</td>
+            <td>64</td>
+            <td>0.05 s</td>
+            <td>Explica en 3 frases cómo las plantas convierten luz, agua y CO₂ en glucosa y oxígeno.</td>
+          </tr>
+          <tr>
+            <td>2. Cinco consejos</td>
+            <td>52.93 tok/sec</td>
+            <td>212</td>
+            <td>0.06 s</td>
+            <td>Lista numerada con horario regular, Pomodoro, práctica activa, entorno y repaso.</td>
+          </tr>
+          <tr>
+            <td>3. Traducción</td>
+            <td>51.73 tok/sec</td>
+            <td>23</td>
+            <td>0.15 s</td>
+            <td>"Tomorrow we have a History exam first thing in the morning."</td>
+          </tr>
+          <tr>
+            <td>4. Tren</td>
+            <td>52.95 tok/sec</td>
+            <td>279</td>
+            <td>0.09 s</td>
+            <td>Cálculo paso a paso: 9:40 + 2 h 35 min = 12:15 (correcto).</td>
+          </tr>
+          <tr>
+            <td>5. Poema</td>
+            <td>52.18 tok/sec</td>
+            <td>53</td>
+            <td>0.06 s</td>
+            <td>Cuarteto sobre la lluvia con rima ABAB.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="muestreo">
+      <h2>4. Muestreo y temperaturas (objeto: un paraguas roto)</h2>
+      <p>Pruebas realizadas con <strong>Enable Thinking</strong> desactivado y <em>System Prompt</em> vacío sobre <code>google/gemma-4-e2b</code>:</p>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="meta">
+            <span class="pill">Temperature: 0.2</span>
+            <span class="pill">52.50 tok/sec</span>
+            <span class="pill">135 tokens</span>
+            <span class="pill">0.07 s</span>
+          </div>
+          <blockquote>El viejo paraguas de tela azul, que había sido el fiel compañero de Elías durante todos sus viajes por la ciudad, yacía ahora hecho trizas en el umbral del callejón...</blockquote>
+        </article>
+
+        <article class="card">
+          <div class="meta">
+            <span class="pill">Temperature: 1</span>
+            <span class="pill">52.18 tok/sec</span>
+            <span class="pill">128 tokens</span>
+            <span class="pill">0.07 s</span>
+          </div>
+          <blockquote>El paraguas, antes un escudo fiel y brillante, ahora era solo una colección de fragmentos húmedos y descoloridos...</blockquote>
+        </article>
+
+        <article class="card">
+          <div class="meta">
+            <span class="pill">Temperature: 1.6</span>
+            <span class="pill">51.88 tok/sec</span>
+            <span class="pill">134 tokens</span>
+            <span class="pill">0.07 s</span>
+          </div>
+          <blockquote>El paraguas se había rendido. No fue un desgarro violento, sino una lenta y dolorosa fatiga...</blockquote>
+        </article>
+
+        <article class="card">
+          <div class="meta">
+            <span class="pill">Temp: 1 + Top K: 1</span>
+            <span class="pill">51.74 tok/sec</span>
+            <span class="pill">149 tokens</span>
+            <span class="pill">0.07 s</span>
+          </div>
+          <blockquote>La tormenta había sido implacable, y cuando finalmente cesó, Elías se detuvo en seco ante el desastre...</blockquote>
+        </article>
+      </div>
+    </section>
+
+    <section id="pendientes">
+      <h2>Pendientes para completar la práctica</h2>
+      <ul>
+        <li>Capturas de memoria estimada al cargar (4 096 y 32 768 tokens) y repeticiones del benchmark (3 veces por pregunta).</li>
+        <li>Pruebas con el segundo modelo del Grupo 1 (<code>Gemma 4 E2B Q8_0</code>).</li>
+        <li>Apartado 5 (reglamento del planetario), Apartado 6 (preset) y Apartado 7 (experimento de GPU Offload al 50 %).</li>
+        <li>Gráfica comparativa y análisis final (máx. 250 palabras).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Generado a partir de <code>capturas.docx</code> · Estilo rosa listo para GitHub Pages (<code>index.html</code>)
+  </footer>
+</body>
+</html>
