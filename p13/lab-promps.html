@@ -276,12 +276,12 @@
       <h3>1.2 Prompt estructurado (R-T-F con restricciones)</h3>
       <div class="meta-row"><span class="pill">ChatGPT</span><span class="pill">10 preguntas</span><span class="pill">90 minutos · 3 partes</span></div>
       <div class="prompt-box">Rol: Actúa como un profesor de Historia de España de 2.º de Bachillerato.
-Tarea: Crea un examen sobre la Segunda República Española (1931-1936) que incluya preguntas sobre su proclamación, la Constitución de 1931, las principales reformas, el bienio reformista, el bienio conservador y el Frente Popular.
+Tarea: Crea un examen sobre la Segunda República Española 1931-1936 que incluya preguntas sobre su proclamación, la Constitución de 1931, las principales reformas, el bienio reformista, el bienio conservador y el Frente Popular.
 Formato: Elabora un examen con 10 preguntas variadas, incluyendo preguntas cortas y preguntas de desarrollo.
 Restricciones: el examen debe durar 90 minutos y tener exactamente tres partes.</div>
       <p><strong>Resultado obtenido:</strong> Generó un examen completo cumpliendo estrictamente todas las restricciones:</p>
       <ul>
-        <li><strong>Estructura:</strong> 10 preguntas en total divididas exactamente en 3 partes (Preguntas cortas, Análisis histórico y Desarrollo).</li>
+        <li><strong>Estructura:</strong> 10 preguntas en total divididas exactamente en 3 partes. Preguntas cortas, Análisis histórico y Desarrollo.</li>
         <li><strong>Temario cubierto:</strong> Proclamación, Constitución de 1931, reformas principales, bienio reformista, bienio conservador (incluida la Revolución de Octubre de 1934) y Frente Popular.</li>
         <li><strong>Formato y evaluación:</strong> Duración de 90 minutos y calificación sobre 10 puntos, con tabla de distribución de tiempos/notas y criterios de corrección detallados.</li>
       </ul>
@@ -398,10 +398,10 @@ Ahora redacta un único prompt definitivo, completo y optimizado, para que yo lo
     <section id="verificacion" class="card">
       <h2>4. Verificación de hechos y comprobación del grupo</h2>
       <div class="callout ok">
-        <strong>Afirmación 1 (fuente externa):</strong> La Segunda República Española se proclamó el 14 de abril de 1931 tras las elecciones municipales y la Constitución republicana fue promulgada el 9 de diciembre de 1931 (125 artículos, sufragio universal y reconocimiento del voto femenino). — Fuente: <a class="btn-link" href="https://www.congreso.es/cem/const1931" target="_blank" rel="noopener">Congreso de los Diputados · Constitución de 1931</a>
+        <strong>Afirmación 1:</strong> La Segunda República Española se proclamó el 14 de abril de 1931 tras las elecciones municipales y la Constitución republicana fue promulgada el 9 de diciembre de 1931 (125 artículos, sufragio universal y reconocimiento del voto femenino). — Fuente: <a class="btn-link" href="https://www.congreso.es/cem/const1931" target="_blank" rel="noopener">Congreso de los Diputados · Constitución de 1931</a>
       </div>
       <div class="callout ok">
-        <strong>Afirmación 2 (fuente externa):</strong> El texto íntegro de la Constitución de 1931 recoge el artículo 1 (República democrática de trabajadores, Estado integral) y los derechos y garantías regulados por las Cortes Constituyentes. — Fuente: <a class="btn-link" href="https://www.congreso.es/docu/constituciones/1931/1931_cd.pdf" target="_blank" rel="noopener">Congreso de los Diputados · PDF oficial 1931</a>
+        <strong>Afirmación 2:</strong> El texto íntegro de la Constitución de 1931 recoge el artículo 1 (República democrática de trabajadores, Estado integral) y los derechos y garantías regulados por las Cortes Constituyentes. — Fuente: <a class="btn-link" href="https://www.congreso.es/docu/constituciones/1931/1931_cd.pdf" target="_blank" rel="noopener">Congreso de los Diputados · PDF oficial 1931</a>
       </div>
       <div class="callout warn">
         <strong>Afirmación 3 (coherencia interna del prompt estructurado):</strong> El examen estructurado de ChatGPT mantiene coherencia entre sus parámetros declarados (duración total de 90 minutos, 3 partes, 10 preguntas y calificación sobre 10 puntos). En el meta-prompt, en cambio, el cambio de rol hacia un cuestionario interactivo de 20 preguntas contradice el objetivo docente de redactar un examen listo para imprimir.
@@ -412,14 +412,14 @@ Ahora redacta un único prompt definitivo, completo y optimizado, para que yo lo
     </section>
 
     <section id="conclusion" class="card">
-      <h2>5. Conclusión (máximo 150 palabras)</h2>
-      <p>En nuestras pruebas, la mayor mejora provino de pasar del prompt débil (<strong>6/20</strong>) al prompt estructurado con rol, formato y restricciones concretas (<strong>20/20</strong>). El prompt inicial en ChatGPT se limitó a ofrecer un cuestionario genérico y consejos de memorización, sin cifras ni estructura de examen. En cambio, al especificar duración (90 minutos), tres partes exactas, diez preguntas y el temario de la Segunda República, el asistente cumplió todos los criterios y añadió criterios de corrección sobre 10 puntos.</p>
-      <p>Por el contrario, los meta-prompts obtuvieron una puntuación menor (<strong>14/20</strong> tanto en ChatGPT como en Gemini). Al ser especificaciones más largas y rígidas, ChatGPT perdió adaptación a nuestros datos y restricciones, mientras que Gemini convirtió la tarea en un test interactivo en lugar de redactar un examen desde el rol de profesor. Esto demuestra que un prompt claro y acotado supera a uno excesivamente complejo.</p>
+      <h2>5. Conclusión</h2>
+      <p>Las Pruebas nos muestran que al contrario de lo que pensábamos en un inicio, el meta prompt no fue el mejor, de hecho hizo muy mal trabajo, ya que perdió el rol asignado. En este experimento el que mejor resultados dio fue el promt estructurado, siendo el que más se ciñó al criterio pedido.</p>
+      <p>Dadas estás calificacione, podemos concluir que, en este caso,darle un prompt bien estructurado pero sencillo es más efectivo que uno complejo como el que devolvía el meta prompt de ambas IAs, aunque sabemos que en otros casos un meta prompt es lo más efectivo de lejos. Hemos tenido una experiencia atipica.</p>
     </section>
   </main>
 
   <footer>
-    Práctica 13 · Historia de España (2.º de Bachillerato) · GitHub Pages
+    Práctica 13 · Optativa IA· GitHub Pages
   </footer>
 </body>
 </html>
